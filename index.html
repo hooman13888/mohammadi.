@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>گالری طلای هومن</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>💎 گالری طلای هومن</h1>
+
+    {% if session.get("user") %}
+        <span>سلام {{ session["user"] }}</span>
+        <a href="/logout">خروج</a>
+    {% else %}
+        <a href="/login">ورود</a>
+    {% endif %}
+
+    <a href="/cart">🛒 سبد خرید</a>
+</header>
+
+<button onclick="toggleMode()">🌙 تغییر حالت</button>
+
+<div class="products">
+    {% for p in products %}
+        <div class="product">
+            <h3>{{ p.name }}</h3>
+            <p>{{ "{:,}".format(p.price) }} ریال</p>
+            <a href="/add/{{ p.id }}">افزودن</a>
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
